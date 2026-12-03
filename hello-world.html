@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101126">
+  <title>Hello, World! — a little hello</title>
+  <style>
+    :root { color-scheme: dark; --ink: #f7f3ff; --muted: #c5bfd7; --pink: #ff9bcf; --gold: #ffd98a; }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; display: grid; place-items: center; overflow: hidden;
+      color: var(--ink); font-family: ui-rounded, "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(ellipse at 50% 0%, #49336b 0%, transparent 48%),
+                  radial-gradient(ellipse at 100% 100%, #1d4160 0%, transparent 42%), #101126;
+    }
+    .scene { position: relative; width: min(100% - 2rem, 760px); padding: 1rem 0; }
+    .glow { position: absolute; width: 220px; height: 220px; border-radius: 50%; filter: blur(75px); opacity: .22; pointer-events: none; }
+    .glow.one { top: -70px; right: 5%; background: #ff77c8; }
+    .glow.two { bottom: -75px; left: 4%; background: #56cfff; }
+    .card {
+      position: relative; overflow: hidden; padding: clamp(2rem, 7vw, 4.5rem); text-align: center;
+      border: 1px solid #ffffff25; border-radius: 30px;
+      background: linear-gradient(145deg, #ffffff12, #ffffff05);
+      box-shadow: 0 30px 100px #03030e80, inset 0 1px #ffffff20;
+      backdrop-filter: blur(16px);
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: .55rem; color: var(--gold); font-size: .76rem; font-weight: 750; letter-spacing: .18em; text-transform: uppercase; }
+    .spark { font-size: 1rem; animation: twinkle 2.4s ease-in-out infinite; }
+    h1 { margin: 1.35rem 0 .7rem; font-size: clamp(3.4rem, 12vw, 6.9rem); line-height: .98; letter-spacing: -.075em; }
+    h1 span { background: linear-gradient(100deg, #fff 12%, var(--pink) 54%, var(--gold)); color: transparent; background-clip: text; -webkit-background-clip: text; }
+    .sub { margin: 0 auto; max-width: 32rem; color: var(--muted); font-size: clamp(1rem, 2.5vw, 1.18rem); line-height: 1.7; }
+    .divider { width: 52px; height: 3px; margin: 1.7rem auto; border-radius: 99px; background: linear-gradient(90deg, var(--pink), var(--gold)); }
+    button { border: 1px solid #ffffff30; border-radius: 999px; padding: .88rem 1.3rem; color: #171326; font: inherit; font-size: .94rem; font-weight: 750; cursor: pointer; background: linear-gradient(110deg, #ffc0e3, #ffe0a0); box-shadow: 0 8px 25px #ff9bcf30; transition: transform .2s, box-shadow .2s; }
+    button:hover { transform: translateY(-2px); box-shadow: 0 12px 30px #ff9bcf50; }
+    button:active { transform: translateY(0) scale(.98); }
+    button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    #message { min-height: 1.5em; margin: 1rem 0 0; color: var(--gold); font-size: .92rem; }
+    .orbit { position: absolute; font-size: 1.3rem; opacity: .7; animation: drift 6s ease-in-out infinite; }
+    .a { top: 15%; left: 9%; } .b { top: 22%; right: 10%; animation-delay: -2s; } .c { bottom: 16%; right: 13%; animation-delay: -4s; }
+    @keyframes drift { 50% { transform: translateY(-12px) rotate(12deg); } }
+    @keyframes twinkle { 50% { transform: scale(1.25) rotate(12deg); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <div class="glow one" aria-hidden="true"></div><div class="glow two" aria-hidden="true"></div>
+    <span class="orbit a" aria-hidden="true">✦</span><span class="orbit b" aria-hidden="true">✧</span><span class="orbit c" aria-hidden="true">✦</span>
+    <section class="card" aria-labelledby="title">
+      <div class="eyebrow"><span class="spark" aria-hidden="true">✦</span> A tiny page with big energy</div>
+      <h1 id="title"><span>Hello, World!</span></h1>
+      <p class="sub">Every great adventure starts with a hello.<br>Here’s to whatever comes next.</p>
+      <div class="divider" aria-hidden="true"></div>
+      <button id="hello" type="button">Send a little sparkle <span aria-hidden="true">✧</span></button>
+      <p id="message" aria-live="polite"></p>
+    </section>
+  </main>
+  <script>
+    const button = document.querySelector('#hello');
+    const message = document.querySelector('#message');
+    button.addEventListener('click', () => {
+      message.textContent = 'Hello right back at you! ✨';
+      button.textContent = 'Sparkle sent ✓';
+    });
+  </script>
+</body>
+</html>
