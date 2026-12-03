@@ -25,6 +25,10 @@
       box-shadow: 0 30px 100px #03030e80, inset 0 1px #ffffff20;
       backdrop-filter: blur(16px);
     }
+    .site-nav { display: flex; justify-content: center; gap: .6rem; margin: 0 0 1rem; }
+    .site-nav a { padding: .6rem .95rem; border: 1px solid #ffffff25; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: .9rem; transition: color .2s, background .2s; }
+    .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--ink); background: #ffffff12; }
+    .site-nav a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     .eyebrow { display: inline-flex; align-items: center; gap: .55rem; color: var(--gold); font-size: .76rem; font-weight: 750; letter-spacing: .18em; text-transform: uppercase; }
     .spark { font-size: 1rem; animation: twinkle 2.4s ease-in-out infinite; }
     h1 { margin: 1.35rem 0 .7rem; font-size: clamp(3.4rem, 12vw, 6.9rem); line-height: .98; letter-spacing: -.075em; }
@@ -45,6 +49,7 @@
 </head>
 <body>
   <main class="scene">
+    <nav class="site-nav" aria-label="Main navigation"><a href="hello-world.html" aria-current="page">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
     <div class="glow one" aria-hidden="true"></div><div class="glow two" aria-hidden="true"></div>
     <span class="orbit a" aria-hidden="true">✦</span><span class="orbit b" aria-hidden="true">✧</span><span class="orbit c" aria-hidden="true">✦</span>
     <section class="card" aria-labelledby="title">

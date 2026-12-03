@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101126">
+  <title>About — a little hello</title>
+  <style>
+    :root { color-scheme: dark; --ink: #f7f3ff; --muted: #c5bfd7; --pink: #ff9bcf; --gold: #ffd98a; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 2rem 0; color: var(--ink); font-family: ui-rounded, "Segoe UI", system-ui, sans-serif; background: radial-gradient(ellipse at 50% 0%, #49336b 0%, transparent 48%), radial-gradient(ellipse at 100% 100%, #1d4160 0%, transparent 42%), #101126; }
+    .scene { width: min(100% - 2rem, 760px); }
+    .site-nav { display: flex; justify-content: center; gap: .6rem; margin: 0 0 1rem; }
+    .site-nav a { padding: .6rem .95rem; border: 1px solid #ffffff25; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: .9rem; transition: color .2s, background .2s; }
+    .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--ink); background: #ffffff12; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .card { padding: clamp(2rem, 7vw, 4.5rem); border: 1px solid #ffffff25; border-radius: 30px; background: linear-gradient(145deg, #ffffff12, #ffffff05); box-shadow: 0 30px 100px #03030e80, inset 0 1px #ffffff20; backdrop-filter: blur(16px); }
+    .eyebrow { color: var(--gold); font-size: .76rem; font-weight: 750; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 1.2rem 0 .8rem; font-size: clamp(3rem, 10vw, 5.5rem); line-height: 1; letter-spacing: -.07em; }
+    h1 span { background: linear-gradient(100deg, #fff 12%, var(--pink) 54%, var(--gold)); color: transparent; background-clip: text; -webkit-background-clip: text; }
+    .lead { color: var(--muted); font-size: 1.15rem; line-height: 1.75; }
+    .copy { color: var(--muted); line-height: 1.8; }
+    .divider { width: 52px; height: 3px; margin: 1.7rem 0; border-radius: 99px; background: linear-gradient(90deg, var(--pink), var(--gold)); }
+    .next { display: inline-flex; margin-top: .8rem; padding: .85rem 1.2rem; border-radius: 999px; color: #171326; font-weight: 750; text-decoration: none; background: linear-gradient(110deg, #ffc0e3, #ffe0a0); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <nav class="site-nav" aria-label="Main navigation"><a href="hello-world.html">Home</a><a href="about.html" aria-current="page">About</a><a href="contact.html">Contact</a></nav>
+    <article class="card" aria-labelledby="title">
+      <div class="eyebrow">A small beginning</div>
+      <h1 id="title"><span>About this page</span></h1>
+      <p class="lead">Every great adventure starts with a hello.</p>
+      <div class="divider" aria-hidden="true"></div>
+      <p class="copy">This little corner of the web is a cheerful starting point: a warm welcome, a little sparkle, and room for whatever comes next.</p>
+      <p class="copy">It began as a simple “Hello, World!” and grew into a small site with a home, an about page, and a place to say hello back.</p>
+      <a class="next" href="contact.html">Get in touch <span aria-hidden="true"> →</span></a>
+    </article>
+  </main>
+</body>
+</html>
